@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 88px; }
+  body { @apply bg-cream-100 font-sans text-charcoal antialiased; font-feature-settings: 'ss01', 'cv11'; overflow-x: clip; }
+  p, li { text-wrap: pretty; }
+  h1, h2 { text-wrap: balance; }
+  button { -webkit-user-select: none; user-select: none; }
+  ::selection { background: rgba(214, 168, 75, 0.35); }
+  :focus-visible { outline-color: #D6A84B; }
+}
+
+/* Range slider */
+.evora-range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer;
+  --pct: 50%; --track: linear-gradient(90deg, #850F20 0, #850F20 var(--pct), #E8DDCB var(--pct), #E8DDCB 100%);
+}
+.evora-range:disabled { cursor: not-allowed; opacity: 0.45; }
+.evora-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: var(--track); }
+.evora-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--track); }
+.evora-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 999px;
+  background: #fff; border: 2px solid #650D19; box-shadow: 0 2px 6px rgba(41, 35, 38, 0.25); transition: transform .15s;
+}
+.evora-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 999px; background: #fff; border: 2px solid #650D19; box-shadow: 0 2px 6px rgba(41,35,38,.25); }
+.evora-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.evora-range:focus-visible { outline: none; }
+.evora-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(214, 168, 75, 0.35); }
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Recharts polish */
+.recharts-cartesian-axis-tick-value { font-size: 12px; fill: #6B6366; }
+.recharts-tooltip-cursor { fill: rgba(214, 168, 75, 0.12); }
+.recharts-wrapper:focus, .recharts-surface:focus { outline: none; }
